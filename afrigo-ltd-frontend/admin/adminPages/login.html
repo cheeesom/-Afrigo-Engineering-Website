@@ -1,0 +1,63 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="../adminCss/adminstyle.css" />
+    <link rel="stylesheet" href="../adminCss/adminlogin.css" />
+  </head>
+
+  <body>
+    <div class="admin-login">
+      <main>
+        <section class="signin-container">
+          <header>
+            <div class="header-logo">
+              <img src="../asset/Afrigo Logo - Blue 1.svg" alt="Afrigo Logo" />
+            </div>
+          </header>
+
+          <div class="signin-column">
+            <h3>Admin Login</h3>
+            <p>Sign in to manage your website</p>
+          </div>
+
+          <div class="sign-in-form">
+            <form id="signin-form">
+              <label for="email">
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Enter email address"
+                  required
+                />
+              </label>
+
+              <label for="password" class="password-field">
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Enter password"
+                  required
+                />
+                <!-- <img src="../asset/eye-shape.svg" alt="Show password" /> -->
+              </label>
+
+              <button type="submit">Login</button>
+
+              <a
+                class="forgot-password"
+                href="../adminPages/forgotPassword.html"
+                >Forgot password?</a
+              >
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="../adminJs/admin.js"></script>
+  </body>
+</html>

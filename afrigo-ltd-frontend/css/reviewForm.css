@@ -1,0 +1,283 @@
+/* =====================================
+REVIEW FORM PAGE
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.review-form-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: rgba(8, 22, 41, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+/* REVIEW FORM CONTENT */
+
+.review-form-content {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  background-color: #ffffff;
+  padding: 55px 50px 45px;
+  border-radius: 8px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* CLOSE ICON */
+
+.review-form-content > .back-button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.back-button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-button img {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+/* FORM HEADING */
+
+.review-form-content h2 {
+  color: #17243a;
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.review-form-content > p {
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 35px;
+}
+
+/* FORM STRUCTURE */
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* FORM LABELS */
+
+.form-group label,
+.rating-section > label {
+  color: #17243a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* INPUT FIELDS */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background-color: #f5f4f0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 14px 15px;
+  color: #17243a;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input,
+.form-group select {
+  height: 50px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #999999;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #c49a38;
+  background-color: #ffffff;
+}
+
+/* DROPDOWN */
+
+.form-group select {
+  cursor: pointer;
+}
+
+/* REVIEW TEXTAREA */
+
+.form-group textarea {
+  min-height: 220px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* RATING STARS */
+
+.rating-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rating-stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+}
+
+.rating-stars input {
+  display: none;
+}
+
+.rating-stars label {
+  color: #c9c4b8;
+  font-size: 23px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rating-stars input:checked + label,
+.rating-stars input:checked ~ label {
+  color: #d4a63d;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+  color: #d4a63d;
+}
+
+/* SUBMIT REVIEW BUTTON */
+
+.review-form .review-btn {
+  position: static;
+  width: 100%;
+  margin: 5px 0 0;
+  display: block;
+}
+
+.review-form .review-btn button {
+  width: 100%;
+  height: 52px;
+  background-color: #17243a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.review-form .review-btn button:hover {
+  background-color: #c49a38;
+}
+
+/* ERROR MESSAGES */
+
+.error-message {
+  color: #d93025;
+  font-size: 11px;
+  margin-top: -4px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 600px) {
+  .review-form-container {
+    padding: 15px;
+    align-items: center;
+  }
+
+  .review-form-content {
+    padding: 45px 25px 30px;
+    max-height: 92vh;
+  }
+
+  .review-form-content h2 {
+    font-size: 30px;
+  }
+
+  .review-form-content > p {
+    font-size: 12px;
+    margin-bottom: 25px;
+  }
+
+  .review-form {
+    gap: 18px;
+  }
+
+  .form-group input,
+  .form-group select {
+    height: 46px;
+  }
+
+  .form-group textarea {
+    min-height: 170px;
+  }
+
+  .rating-stars label {
+    font-size: 21px;
+  }
+
+  .review-form .review-btn button {
+    height: 48px;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media screen and (max-width: 380px) {
+  .review-form-content {
+    padding: 40px 18px 25px;
+  }
+
+  .review-form-content h2 {
+    font-size: 27px;
+  }
+
+  .rating-section {
+    gap: 10px;
+  }
+}

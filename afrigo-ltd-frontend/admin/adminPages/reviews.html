@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Client Reviews | Afrigo Admin</title>
+
+    <link rel="stylesheet" href="../adminCss/adminstyle.css" />
+    <link rel="stylesheet" href="../adminCss/reviews.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="admin-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <img src="../asset/Afrigo Logo - Blue 1.svg" alt="Afrigo Logo" />
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="projects.html" class="nav-link">
+            <i class="fa-solid fa-folder"></i>
+            <span>Projects</span>
+          </a>
+
+          <a href="reviews.html" class="nav-link active">
+            <i class="fa-solid fa-star"></i>
+            <span>Reviews</span>
+          </a>
+        </nav>
+
+        <a href="../login.html" class="logout-link">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOP HEADER -->
+
+        <header class="top-header">
+          <div class="header-left">
+            <button class="menu-toggle" aria-label="Toggle navigation">
+              <img src="../asset/overview-icon.svg" alt="" />
+            </button>
+
+            <h2>Client Reviews</h2>
+          </div>
+
+          <div class="header-right">
+            <!-- NOTIFICATIONS -->
+            <div class="notification-wrapper">
+              <button
+                type="button"
+                class="notification-btn"
+                id="notification-btn"
+                aria-label="Notifications"
+              >
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-badge" id="notification-badge" hidden
+                  >0</span
+                >
+              </button>
+
+              <div
+                class="notification-dropdown"
+                id="notification-dropdown"
+                hidden
+              >
+                <div class="notification-header">
+                  <h3>Notifications</h3>
+                  <button type="button" id="mark-all-read">
+                    Mark all as read
+                  </button>
+                </div>
+
+                <div class="notification-list" id="notification-list">
+                  <p class="notification-empty">Loading notifications...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ADMIN PROFILE -->
+            <div
+              class="admin-profile"
+              id="admin-profile"
+              role="button"
+              tabindex="0"
+              title="Change profile photo"
+            >
+              <img
+                id="admin-profile-image"
+                src=""
+                alt="Admin profile"
+                style="display: none"
+              />
+
+              <i id="admin-profile-icon" class="fa-solid fa-user"></i>
+
+              <input
+                type="file"
+                id="admin-profile-input"
+                accept="image/*"
+                hidden
+              />
+            </div>
+          </div>
+        </header>
+
+        <!-- REVIEWS SECTION -->
+        <section class="reviews-section">
+          <!-- REVIEW SUBMISSIONS -->
+          <div class="review-content">
+            <div class="review-heading">
+              <h2>Review Submissions</h2>
+
+              <p>Approve or reject reviews submitted through the website.</p>
+            </div>
+
+            <!-- REVIEW TABS -->
+            <div class="review-tabs">
+              <button class="review-tab active" data-status="pending">
+                Pending <span id="pending-count">0</span>
+              </button>
+
+              <button class="review-tab" data-status="approved">
+                Approved <span id="approved-count">0</span>
+              </button>
+
+              <button class="review-tab" data-status="rejected">
+                Rejected <span id="rejected-count">0</span>
+              </button>
+            </div>
+
+            <!-- REVIEW LIST -->
+            <div class="review-list" id="review-list">
+              <!-- Reviews will be loaded dynamically -->
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="../adminJs/admin.js"></script>
+  </body>
+</html>

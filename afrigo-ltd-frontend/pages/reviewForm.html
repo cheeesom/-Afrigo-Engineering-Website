@@ -1,0 +1,134 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Review Form</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/reviewForm.css" />
+  </head>
+
+  <body>
+    <div class="review-form-container">
+      <div class="review-form-content">
+        <button type="button" id="back-button" class="back-button">
+          <img src="../assets/cancel-icon.svg" alt="Go back" />
+        </button>
+
+        <h2>Leave a review</h2>
+
+        <p>
+          Reviews are checked before appearing here. Share your feedback on a
+          service you have used.
+        </p>
+
+        <!-- REVIEW FORM -->
+        <form id="review-form" class="review-form">
+          <!-- FULL NAME -->
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Your name"
+              required
+              minlength="2"
+              maxlength="100"
+              autocomplete="name"
+            />
+          </div>
+
+          <!-- ORGANISATION -->
+          <div class="form-group">
+            <label for="organisation">Organisation</label>
+
+            <input
+              type="text"
+              id="organisation"
+              name="organisation"
+              placeholder="Organisation name (optional)"
+              maxlength="150"
+              autocomplete="organization"
+            />
+          </div>
+
+          <!-- SERVICE USED -->
+          <div class="form-group">
+            <label for="serviceUsed">Service used</label>
+
+            <select id="serviceUsed" name="serviceUsed" required>
+              <option value="">Select a service</option>
+              <option value="Solar Installation">Solar Installation</option>
+              <option value="CCTV Installation">CCTV Installation</option>
+              <option value="Fire Alarm Installation">
+                Fire Alarm Installation
+              </option>
+              <option value="Intercom Installation">
+                Intercom Installation
+              </option>
+              <option value="Speaker Installation">Speaker Installation</option>
+              <option value="Electrical Installation">
+                Electrical Installation
+              </option>
+              <option value="POP Installation">POP Installation</option>
+              <option value="Site Management and Supervision">
+                Site Management and Supervision
+              </option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+
+          <!-- RATING -->
+          <div class="rating-section">
+            <label>Rating</label>
+
+            <div class="rating-stars">
+              <input type="radio" name="rating" id="star5" value="5" required />
+              <label for="star5">★</label>
+
+              <input type="radio" name="rating" id="star4" value="4" />
+              <label for="star4">★</label>
+
+              <input type="radio" name="rating" id="star3" value="3" />
+              <label for="star3">★</label>
+
+              <input type="radio" name="rating" id="star2" value="2" />
+              <label for="star2">★</label>
+
+              <input type="radio" name="rating" id="star1" value="1" />
+              <label for="star1">★</label>
+            </div>
+          </div>
+
+          <!-- REVIEW MESSAGE -->
+          <div class="form-group">
+            <label for="review">Your Review</label>
+
+            <textarea
+              name="review"
+              id="review"
+              rows="8"
+              placeholder="Tell us about your experience"
+              required
+              minlength="10"
+              maxlength="2000"
+            ></textarea>
+          </div>
+
+          <!-- SUBMISSION FEEDBACK -->
+          <p id="review-form-message" role="status" aria-live="polite"></p>
+
+          <!-- SUBMIT BUTTON -->
+          <div class="review-btn">
+            <button type="submit" id="submit-review-btn">Submit review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

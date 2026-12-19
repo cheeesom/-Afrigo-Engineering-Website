@@ -1,0 +1,199 @@
+/* =================================
+DELETE PROJECT
+================================= */
+
+body {
+  background-color: #1f1f1f;
+  color: #263746;
+}
+
+/* Background */
+
+.confirmation-overlay {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+/* Confirmation Card */
+
+.confirmation-container {
+  width: 100%;
+  max-width: 670px;
+
+  background-color: #fffdf5;
+
+  padding: 55px;
+  border-radius: 3px;
+}
+
+/* Content */
+
+.confirmation-content {
+  margin-bottom: 40px;
+}
+
+.confirmation-content h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #263746;
+
+  margin-bottom: 12px;
+}
+
+.confirmation-content p {
+  font-size: 17px;
+  font-weight: 400;
+  color: #999999;
+
+  line-height: 1.7;
+}
+
+/* Buttons */
+
+.confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.cancel-btn {
+  min-width: 135px;
+  height: 60px;
+
+  padding: 0 20px;
+
+  background-color: transparent;
+  border: 1px solid #e2dfd7;
+  border-radius: 12px;
+
+  color: #52606d;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cancel-btn:hover {
+  background-color: #f2f0e9;
+}
+
+/* Delete Button */
+
+.delete-confirm-btn {
+  min-width: 135px;
+  height: 60px;
+
+  padding: 0 20px;
+
+  background-color: #d94b4b;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-confirm-btn:hover {
+  background-color: #bd3535;
+}
+
+/* =================================
+TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+  .confirmation-container {
+    max-width: 560px;
+    padding: 40px 35px;
+  }
+
+  .confirmation-content h2 {
+    font-size: 19px;
+  }
+
+  .confirmation-content p {
+    font-size: 15px;
+  }
+
+  .cancel-btn,
+  .delete-confirm-btn {
+    height: 52px;
+    font-size: 15px;
+  }
+}
+
+/* =================================
+MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+  .confirmation-overlay {
+    padding: 18px;
+  }
+
+  .confirmation-container {
+    max-width: 100%;
+    padding: 30px 22px;
+  }
+
+  .confirmation-content {
+    margin-bottom: 25px;
+  }
+
+  .confirmation-content h2 {
+    font-size: 17px;
+  }
+
+  .confirmation-content p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .confirmation-actions {
+    gap: 10px;
+  }
+
+  .cancel-btn,
+  .delete-confirm-btn {
+    min-width: 0;
+    flex: 1;
+    height: 45px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 350px) {
+  .confirmation-container {
+    padding: 25px 15px;
+  }
+
+  .confirmation-actions {
+    gap: 7px;
+  }
+
+  .cancel-btn,
+  .delete-confirm-btn {
+    height: 42px;
+    font-size: 12px;
+  }
+}

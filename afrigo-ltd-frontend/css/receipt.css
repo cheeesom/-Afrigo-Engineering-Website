@@ -1,0 +1,132 @@
+/* Receipt Page */
+
+.receipt-container {
+  width: 100%;
+  min-height: 100vh;
+
+  background-color: rgba(0, 0, 0, 0.85);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+}
+
+/* Receipt Content */
+
+.receipt-content {
+  width: 100%;
+  max-width: 840px;
+  min-height: 560px;
+
+  background-color: #fffdf5;
+
+  padding: 85px 80px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Hide icons not visible in the Figma design */
+
+.check-icon {
+  display: none;
+}
+
+.receipt-content > img {
+  display: none;
+}
+
+/* Receipt Heading */
+
+.receipt-content h5 {
+  font-size: 21px;
+  font-weight: 600;
+
+  color: #b99552;
+
+  margin-bottom: 30px;
+}
+
+/* Thank You Heading */
+
+.receipt-content h1 {
+  font-size: 78px;
+  font-weight: 700;
+
+  color: #263746;
+
+  margin-bottom: 40px;
+}
+
+/* Receipt Description */
+
+.receipt-content p {
+  font-size: 19px;
+  font-weight: 400;
+
+  color: #666666;
+
+  line-height: 1.6;
+}
+
+/* Close Button */
+
+.receipt-content > button:last-child {
+  width: 160px;
+  height: 84px;
+
+  background-color: #263746;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 17px;
+
+  font-size: 27px;
+  font-weight: 500;
+
+  margin-top: 55px;
+
+  cursor: pointer;
+}
+
+.receipt-content > button:last-child:hover {
+  background-color: #1b2b39;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .receipt-container {
+    padding: 20px;
+  }
+
+  .receipt-content {
+    min-height: auto;
+    padding: 50px 30px;
+  }
+
+  .receipt-content h5 {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .receipt-content h1 {
+    font-size: 48px;
+    margin-bottom: 25px;
+  }
+
+  .receipt-content p {
+    font-size: 15px;
+  }
+
+  .receipt-content > button:last-child {
+    width: 120px;
+    height: 55px;
+    font-size: 19px;
+    border-radius: 12px;
+    margin-top: 35px;
+  }
+}

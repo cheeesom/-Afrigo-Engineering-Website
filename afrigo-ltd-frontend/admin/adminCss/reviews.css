@@ -1,0 +1,647 @@
+/* =================================
+REVIEWS PAGE
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #f8f7f1;
+  color: #263746;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* =================================
+ADMIN CONTAINER
+================================= */
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =================================
+SIDEBAR
+================================= */
+
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+
+  background: #fffdf5;
+
+  border-right: 1px solid #eeeae0;
+
+  padding: 22px 14px;
+
+  display: flex;
+  flex-direction: column;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  z-index: 100;
+}
+
+.sidebar-logo {
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 8px;
+  margin-bottom: 35px;
+}
+
+.sidebar-logo img {
+  width: 105px;
+  height: auto;
+  max-height: 45px;
+  object-fit: contain;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 12px;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+  color: #555a65;
+
+  transition: 0.3s ease;
+}
+
+.nav-link i {
+  font-size: 13px;
+  width: 15px;
+}
+
+.nav-link:hover {
+  background: #f0eee7;
+}
+
+.nav-link.active {
+  background: #263746;
+  color: #ffffff;
+}
+
+.logout-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: auto;
+  padding: 12px 10px;
+
+  color: #c85b5b;
+  font-size: 12px;
+}
+
+/* =================================
+MAIN CONTENT
+================================= */
+
+.main-content {
+  margin-left: 240px;
+
+  width: calc(100% - 240px);
+  min-height: 100vh;
+
+  background: #f8f7f1;
+}
+
+/* =================================
+TOP HEADER
+================================= */
+
+.top-header {
+  height: 70px;
+
+  background: #fffdf5;
+
+  border-bottom: 1px solid #eeeae0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 35px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-left h2 {
+  font-size: 18px;
+  font-weight: 650;
+  color: #263746;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: none;
+  border: none;
+
+  color: #263746;
+  font-size: 17px;
+
+  cursor: pointer;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  color: #555a65;
+}
+
+.header-right > i {
+  font-size: 16px;
+}
+
+.admin-avatar {
+  width: 31px;
+  height: 31px;
+
+  border-radius: 50%;
+
+  background: #e8e8ed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-avatar i {
+  font-size: 13px;
+}
+
+/* =================================
+REVIEWS SECTION
+================================= */
+
+.reviews-section {
+  padding: 35px;
+}
+
+.review-content {
+  width: 100%;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  padding: 0;
+}
+
+/* =================================
+REVIEW HEADING
+================================= */
+
+.review-heading {
+  margin-bottom: 25px;
+}
+
+.review-heading h2 {
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #263746;
+
+  margin-bottom: 7px;
+}
+
+.review-heading p {
+  font-size: 12px;
+  color: #888b94;
+
+  line-height: 1.6;
+}
+
+/* =================================
+REVIEW TABS
+================================= */
+
+.review-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border: none;
+  margin-bottom: 25px;
+
+  flex-wrap: wrap;
+}
+
+.review-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  padding: 11px 17px;
+
+  color: #555a65;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.review-tab span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 19px;
+  height: 19px;
+
+  padding: 0 5px;
+
+  border-radius: 50px;
+
+  background: #eeece4;
+  color: #555a65;
+
+  font-size: 10px;
+}
+
+.review-tab.active {
+  background: #263746;
+  color: #ffffff;
+  border-color: #263746;
+}
+
+.review-tab.active span {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.review-tab:hover:not(.active) {
+  background: #eeece4;
+}
+
+/* =================================
+REVIEW LIST
+================================= */
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* =================================
+REVIEW CARD
+================================= */
+
+.review-card {
+  border: 1px solid #eeeae0;
+  border-radius: 7px;
+
+  padding: 22px;
+
+  background: #fffdf8;
+
+  transition: 0.3s ease;
+}
+
+.review-card:hover {
+  border-color: #d9c9a8;
+}
+
+/* =================================
+REVIEW CARD HEADER
+================================= */
+
+.review-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviewer-avatar {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: #eeece4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #263746;
+  font-size: 14px;
+}
+
+.reviewer-details h3 {
+  font-size: 13px;
+  font-weight: 650;
+
+  color: #263746;
+
+  margin-bottom: 5px;
+}
+
+.reviewer-details p {
+  font-size: 10px;
+  color: #999ba3;
+}
+
+/* =================================
+REVIEW STARS
+================================= */
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+
+  color: #c49a45;
+  font-size: 14px;
+}
+
+/* =================================
+REVIEW MESSAGE
+================================= */
+
+.review-message {
+  font-size: 12px;
+  line-height: 1.8;
+
+  color: #666a75;
+
+  margin-bottom: 17px;
+}
+
+/* =================================
+REVIEW DATE
+================================= */
+
+.review-date {
+  font-size: 10px;
+  color: #999ba3;
+}
+
+/* =================================
+REVIEW STATUS
+================================= */
+
+.review-status {
+  font-size: 10px;
+  font-weight: 600;
+
+  color: #bd9546;
+  background: #f7f0df;
+
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+
+/* =================================
+REVIEW ACTION BUTTONS
+================================= */
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.review-actions button {
+  padding: 9px 18px;
+
+  border-radius: 6px;
+  border: 1px solid transparent;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.approve-btn {
+  background: #bd9546;
+  color: #ffffff;
+}
+
+.approve-btn:hover {
+  background: #a98135;
+}
+
+.reject-btn {
+  background: transparent;
+  color: #263746;
+
+  border-color: #dcd9d0 !important;
+}
+
+.reject-btn:hover {
+  background: #f0eee7;
+}
+
+/* =================================
+EMPTY REVIEW MESSAGE
+================================= */
+
+.empty-reviews {
+  text-align: center;
+
+  padding: 45px 20px;
+
+  color: #999ba3;
+  font-size: 13px;
+}
+
+/* =================================
+TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .main-content {
+    margin-left: 200px;
+    width: calc(100% - 200px);
+  }
+
+  .reviews-section {
+    padding: 28px 22px;
+  }
+}
+
+/* =================================
+MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 65px;
+    min-width: 65px;
+
+    padding: 18px 8px;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar-logo img {
+    width: 43px;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .nav-link span,
+  .logout-link span {
+    display: none;
+  }
+
+  .nav-link i {
+    font-size: 16px;
+  }
+
+  .logout-link {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .main-content {
+    margin-left: 65px;
+    width: calc(100% - 65px);
+  }
+
+  .top-header {
+    height: 60px;
+    padding: 0 18px;
+  }
+
+  .header-left {
+    gap: 12px;
+  }
+
+  .header-left h1 {
+    font-size: 15px;
+  }
+
+  .reviews-section {
+    padding: 25px 16px;
+  }
+
+  .review-card {
+    padding: 18px;
+  }
+}
+
+/* =================================
+SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .reviews-section {
+    padding: 22px 12px;
+  }
+
+  .review-heading h2 {
+    font-size: 16px;
+  }
+
+  .review-heading p {
+    font-size: 11px;
+  }
+
+  .review-tabs {
+    gap: 7px;
+  }
+
+  .review-tab {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .review-tab span {
+    min-width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
+
+  .review-card {
+    padding: 14px;
+  }
+
+  .review-card-header {
+    align-items: flex-start;
+  }
+
+  .review-stars {
+    font-size: 11px;
+  }
+
+  .review-message {
+    font-size: 11px;
+  }
+
+  .review-actions {
+    flex-wrap: wrap;
+  }
+
+  .review-actions button {
+    padding: 8px 13px;
+  }
+}

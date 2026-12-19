@@ -1,0 +1,115 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Project</title>
+
+    <link rel="stylesheet" href="../adminCss/adminstyle.css" />
+    <link rel="stylesheet" href="../adminCss/projectform.css" />
+  </head>
+
+  <body>
+    <div class="project-page">
+      <section class="project-form-container">
+        <div class="project-form-header">
+          <div>
+            <h2>Add Project</h2>
+            <p>Add a project to the Featured Projects section.</p>
+          </div>
+
+          <button type="button" class="close-btn" aria-label="Close">
+            &times;
+          </button>
+        </div>
+
+        <form id="add-project-form">
+          <div class="form-group">
+            <label for="project-title">Project Title</label>
+            <input
+              type="text"
+              id="project-title"
+              name="title"
+              placeholder="Enter project title"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="project-description">Project Description</label>
+            <textarea
+              id="project-description"
+              name="description"
+              placeholder="Enter project description"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="project-category">Project Category</label>
+
+            <select id="project-category" name="category" required>
+              <option value="">Select project category</option>
+              <option value="Solar Installation">Solar Installation</option>
+              <option value="CCTV Installation">CCTV Installation</option>
+              <option value="Fire Alarm Installation">Fire Alarm</option>
+              <option value="Intercom Installation">Intercom</option>
+              <option value="Speaker Installation">Speaker Installation</option>
+              <option value="Electrical Installation">
+                Electrical Installation
+              </option>
+              <option value="POP/Finishing">POP & Finishing</option>
+              <option value="Site Management/Supervision">
+                Site Management
+              </option>
+              <option value="Building">Building</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="project-location">Project Location</label>
+            <input
+              type="text"
+              id="project-location"
+              name="location"
+              placeholder="Enter project location"
+              required
+            />
+          </div>
+
+          <div class="form-group image-upload-group">
+            <label for="project-images">Project Image</label>
+
+            <div class="upload-area">
+              <img src="../asset/img-upload-icon.svg" alt="Upload" />
+              <p>Upload or drop file</p>
+              <span>JPG, PNG or WebP format</span>
+
+              <label for="project-images" class="select-file-btn">
+                Select File
+              </label>
+
+              <input
+                type="file"
+                id="project-images"
+                name="images"
+                accept="image/jpeg, image/png, image/webp"
+                multiple
+                required
+              />
+            </div>
+
+            <!-- NEW IMAGE PREVIEW -->
+            <div id="add-image-preview" class="add-image-preview"></div>
+          </div>
+
+          <button type="submit" class="save-project-btn">Save Project</button>
+        </form>
+      </section>
+    </div>
+
+    <script type="module" src="../adminJs/admin.js"></script>
+  </body>
+</html>

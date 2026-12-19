@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Afrigo Admin Dashboard</title>
+    <link rel="stylesheet" href="../adminCss/adminstyle.css" />
+    <link rel="stylesheet" href="../adminCss/admindashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <img src="../asset/Afrigo Logo - Blue 1.svg" alt="Afrigo Logo" />
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-link active">
+            <img src="../asset/home-icon.svg" alt="Overview" />
+            <!-- <span class="nav-icon">▣</span> -->
+            <span>Overview</span>
+          </a>
+
+          <a href="projects.html" class="nav-link">
+            <img src="../asset/projects-icon.svg" alt="" />
+            <!-- <span class="nav-icon">▱</span> -->
+            <span>Projects</span>
+          </a>
+
+          <a href="reviews.html" class="nav-link">
+            <img src="../asset/reviews-icon.svg" alt="" />
+            <!-- <span class="nav-icon">▧</span> -->
+            <span>Reviews</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" class="logout-link">
+            <img src="../asset/logout-icon.svg" alt="Log-out" />
+            <!-- <span>↪</span> -->
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+
+      <main class="dashboard-main">
+        <!-- Top Header -->
+
+<header class="dashboard-header">
+<div class="header-title">
+<img src="../asset/overview-icon.svg" alt="Overview" />
+<h2>Overview</h2>
+</div>
+
+<!-- Header actions: notifications and admin profile -->
+<div class="header-actions">
+
+<div class="notification-wrapper">
+<button
+type="button"
+class="notification-btn"
+id="notification-btn"
+aria-label="Notifications"
+>
+<i class="ph ph-bell"></i>
+<span class="notification-badge" id="notification-badge" hidden>
+0
+</span>
+</button>
+
+<div
+class="notification-dropdown"
+id="notification-dropdown"
+hidden
+>
+<div class="notification-header">
+<h3>Notifications</h3>
+<button type="button" id="mark-all-read">
+Mark all as read
+</button>
+</div>
+
+<div class="notification-list" id="notification-list">
+<p class="notification-empty">Loading notifications...</p>
+</div>
+</div>
+</div>
+
+<div
+class="admin-profile"
+id="admin-profile"
+role="button"
+tabindex="0"
+title="Change profile photo"
+>
+<img
+id="admin-profile-image"
+src=""
+alt="Admin profile"
+style="display: none"
+/>
+
+<i id="admin-profile-icon" class="ph ph-user-circle"></i>
+
+<input
+type="file"
+id="admin-profile-input"
+accept="image/*"
+hidden
+/>
+</div>
+
+</div>
+</header>
+
+        <!-- Welcome Section -->
+
+        <section class="welcome-section">
+          <h3 id="welcome-message">Welcome back, Admin!</h3>
+
+          <p>Manage your featured projects and client reviews.</p>
+        </section>
+
+        <!-- Dashboard Statistics -->
+
+        <section class="dashboard-stats">
+          <div class="stat-card">
+            <div class="stat-icon planned-icon">
+              <img src="../asset/published-icon.svg" alt="published" />
+            </div>
+
+            <div class="stat-info">
+              <p>Published Projects</p>
+              <h2 id="published-count">4</h2>
+              <span>Visible on the website</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon unuploaded-icon">
+              <img src="../asset/unpublished-icon.svg" alt="unpublished" />
+            </div>
+
+            <div class="stat-info">
+              <p>Unpublished Projects</p>
+              <h2 id="unpublished-count">2</h2>
+              <span>Taken down, not deleted</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon pending-icon">
+              <img src="../asset/pending-reviews-icon.svg" alt="" />
+            </div>
+
+            <div class="stat-info">
+              <p>Pending Reviews</p>
+              <h2 id="pending-reviews-count">2</h2>
+              <span>Awaiting your approval</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon approved-icon">
+              <img src="../asset/reviews-icon.svg" alt="" />
+            </div>
+
+            <div class="stat-info">
+              <p>Approved Reviews</p>
+              <h2 id="approved-reviews-count">3</h2>
+              <span>Shown on the website</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+
+        <section class="featured-projects">
+          <div class="projects-heading">
+            <div>
+              <h3>Featured Projects</h3>
+
+              <p>
+                Publish, organize, edit or delete the projects shown on your
+                website.
+              </p>
+            </div>
+
+            <a href="addProject.html" class="add-project-btn">
+              <img src="../asset/plus-icon.svg" alt="" />
+              <span> Add Project</span>
+            </a>
+          </div>
+
+          <!-- Project Search and Filters -->
+
+          <div class="project-controls">
+            <div class="search-box">
+              <img src="../asset/search-icon.svg" alt="" />
+
+              <input
+                type="search"
+                id="project-search"
+                placeholder="Search by title, category or location"
+              />
+            </div>
+
+            <select name="status-filter" id="status-filter">
+              <option value="">All Status</option>
+              <option value="published">Published</option>
+              <option value="unpublished">Unpublished</option>
+            </select>
+
+            <select name="category-filter" id="category-filter">
+              <option value="">All Categories</option>
+              <option value="Solar Installation">Solar Installation</option>
+              <option value="Electrical Installation">
+                Electrical Installation
+              </option>
+              <option value="POP/Finishing">POP & Finishing</option>
+              <option value="Fire Alarm Installation">
+                Fire Alarm Installation
+              </option>
+              <option value="CCTV Installation">CCTV Installation</option>
+              <option value="Intercom Installation">
+                Intercom Installation
+              </option>
+              <option value="Site Management/Supervision">
+                Site Management
+              </option>
+              <option value="Speaker Installation">Speaker Installation</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+
+          <!-- Projects Table -->
+
+          <div class="projects-table-container">
+            <table class="projects-table">
+              <thead>
+                <tr>
+                  <th>image</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Date Added</th>
+                  <!-- <th>Author</th> -->
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="projects-list">
+                <!-- Projects will be loaded dynamically from the backend -->
+                <!-- <tr>
+                  <td class="project-name">
+                    <img src="../asset/hero image 1.jpg" alt="" />
+                    <span>Residential Solar Installation</span>
+                  </td>
+
+                  <td>Solar Energy</td>
+                  <td>Victoria Island, Lagos</td>
+
+                  <td>
+                    <span class="status published">Published</span>
+                  </td>
+
+                  <td>12 Jul 2026</td>
+                  <td>Admin</td>
+
+                  <td class="action-buttons">
+                    <a href="edit-project.html" class="edit-btn">Edit</a>
+                    <button class="preview-btn">Preview</button>
+                    <button class="delete-btn">Delete</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="project-name">
+                    <img src="../asset/hero image 1.jpg" alt="" />
+                    <span>Office Electrical Installation</span>
+                  </td>
+
+                  <td>Electrical</td>
+                  <td>Ikeja, Lagos</td>
+
+                  <td>
+                    <span class="status published">Published</span>
+                  </td>
+
+                  <td>20 Jul 2026</td>
+                  <td>Admin</td>
+
+                  <td class="action-buttons">
+                    <a href="edit-project.html" class="edit-btn">Edit</a>
+                    <button class="preview-btn">Preview</button>
+                    <button class="delete-btn">Delete</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="project-name">
+                    <img src="../asset/admin-her-img.jpg" alt="" />
+                    <span>Commercial CCTV Installation</span>
+                  </td>
+
+                  <td>CCTV Installation</td>
+                  <td>Abuja, Nigeria</td>
+
+                  <td>
+                    <span class="status published">Published</span>
+                  </td>
+
+                  <td>25 Jul 2026</td>
+                  <td>Admin</td>
+
+                  <td class="action-buttons">
+                    <a href="edit-project.html" class="edit-btn">Edit</a>
+                    <button class="preview-btn">Preview</button>
+                    <button class="delete-btn">Delete</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="project-name">
+                    <img src="../asset/hero image 1.jpg" alt="" />
+                    <span>Residential Solar Project</span>
+                  </td>
+
+                  <td>Solar Energy</td>
+                  <td>Lekki, Lagos</td>
+
+                  <td>
+                    <span class="status published">Published</span>
+                  </td>
+
+                  <td>02 Aug 2026</td>
+                  <td>Admin</td>
+
+                  <td class="action-buttons">
+                    <a href="edit-project.html" class="edit-btn">Edit</a>
+                    <button class="preview-btn">Preview</button>
+                    <button class="delete-btn">Delete</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="project-name">
+                    <img src="../asset/admin-her-img.jpg" alt="" />
+                    <span>Commercial Fire Alarm System</span>
+                  </td>
+
+                  <td>Fire Alarm</td>
+                  <td>Yaba, Lagos</td>
+
+                  <td>
+                    <span class="status unpublished">Unpublished</span>
+                  </td>
+
+                  <td>10 Aug 2026</td>
+                  <td>Admin</td>
+
+                  <td class="action-buttons">
+                    <a href="edit-project.html" class="edit-btn">Edit</a>
+                    <button class="preview-btn">Preview</button>
+                    <button class="delete-btn">Delete</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="project-name">
+                    <img src="../asset/hero image 1.jpg" alt="" />
+                    <span>POP Ceiling Finishing</span>
+                  </td>
+
+                  <td>POP & Finishing</td>
+                  <td>Surulere, Lagos</td>
+
+                  <td>
+                    <span class="status unpublished">Unpublished</span>
+                  </td>
+
+                  <td>15 Aug 2026</td>
+                  <td>Admin</td>
+
+                  <td class="action-buttons">
+                    <a href="edit-project.html" class="edit-btn">Edit</a>
+                    <button class="preview-btn">Preview</button>
+                    <button class="delete-btn">Delete</button>
+                  </td>
+                </tr> -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="../adminJs/admin.js"></script>
+  </body>
+</html>
