@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/admin";
+const API_URL = "https://afrigo-backend-4pgm.onrender.com//api/admin";
 
 // FORGOT PASSWORD
 const forgotPasswordForm = document.getElementById("forgot-password-form");

@@ -18,16 +18,19 @@ if (loginForm) {
     const password = document.getElementById("password").value;
 
     try {
-      const response = await fetch("http://localhost:5000/api/admin/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://afrigo-backend-4pgm.onrender.com//api/admin/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
         },
-        body: JSON.stringify({
-          email,
-          password,
-        }),
-      });
+      );
 
       const data = await response.json();
       console.log("Backend status:", response.status);
@@ -124,11 +127,14 @@ const loadAdminProfile = async () => {
   if (!token || !adminProfile) return;
 
   try {
-    const response = await fetch("http://localhost:5000/api/admin/profile", {
-      headers: {
-        Authorization: `Bearer ${token}`,
+    const response = await fetch(
+      "https://afrigo-backend-4pgm.onrender.com//api/admin/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       },
-    });
+    );
 
     const data = await response.json();
 
@@ -204,13 +210,16 @@ if (adminProfileInput) {
     formData.append("profileImage", file);
 
     try {
-      const response = await fetch("http://localhost:5000/api/admin/profile", {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "https://afrigo-backend-4pgm.onrender.com//api/admin/profile",
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: formData,
         },
-        body: formData,
-      });
+      );
 
       const data = await response.json();
 
@@ -262,7 +271,7 @@ async function loadDashboardStats() {
   try {
     // Fetch projects
     const projectResponse = await fetch(
-      "http://localhost:5000/api/projects/admin",
+      "https://afrigo-backend-4pgm.onrender.com//api/projects/admin",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -274,7 +283,7 @@ async function loadDashboardStats() {
 
     // Fetch all reviews
     const reviewResponse = await fetch(
-      "http://localhost:5000/api/admin/reviews",
+      "https://afrigo-backend-4pgm.onrender.com//api/admin/reviews",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -286,7 +295,7 @@ async function loadDashboardStats() {
 
     // Fetch pending reviews
     const pendingResponse = await fetch(
-      "http://localhost:5000/api/admin/reviews/pending",
+      "https://afrigo-backend-4pgm.onrender.com//api/admin/reviews/pending",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -385,13 +394,16 @@ if (addProjectForm) {
     const formData = new FormData(addProjectForm);
 
     try {
-      const response = await fetch("http://localhost:5000/api/projects", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "https://afrigo-backend-4pgm.onrender.com//api/projects",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          body: formData,
         },
-        body: formData,
-      });
+      );
 
       const data = await response.json();
 
@@ -456,7 +468,7 @@ if (addProjectForm) {
 //     const formData = new FormData(addProjectForm);
 
 //     try {
-//       const response = await fetch("http://localhost:5000/api/projects", {
+//       const response = await fetch("https://afrigo-backend-4pgm.onrender.com//api/projects", {
 //         method: "POST",
 //         headers: {
 //           Authorization: `Bearer ${token}`,
@@ -518,7 +530,7 @@ if (addProjectForm) {
 //     const formData = new FormData(addProjectForm);
 
 //     try {
-//       const response = await fetch("http://localhost:5000/api/projects", {
+//       const response = await fetch("https://afrigo-backend-4pgm.onrender.com//api/projects", {
 //         method: "POST",
 //         headers: {
 //           Authorization: `Bearer ${token}`,
@@ -555,12 +567,15 @@ const loadProjects = async () => {
   const token = sessionStorage.getItem("adminToken");
 
   try {
-    const response = await fetch("http://localhost:5000/api/projects/admin", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
+    const response = await fetch(
+      "https://afrigo-backend-4pgm.onrender.com//api/projects/admin",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       },
-    });
+    );
 
     const data = await response.json();
 
@@ -658,7 +673,7 @@ const loadProjects = async () => {
           publishBtn.disabled = true;
 
           const response = await fetch(
-            `http://localhost:5000/api/projects/${project._id}/${action}`,
+            `https://afrigo-backend-4pgm.onrender.com//api/projects/${project._id}/${action}`,
             {
               method: "PATCH",
               headers: {
@@ -708,7 +723,7 @@ const loadProjects = async () => {
           deleteBtn.disabled = true;
 
           const response = await fetch(
-            `http://localhost:5000/api/projects/${project._id}`,
+            `https://afrigo-backend-4pgm.onrender.com//api/projects/${project._id}`,
             {
               method: "DELETE",
               headers: {
@@ -832,12 +847,15 @@ if (editProjectForm) {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/projects/admin", {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const response = await fetch(
+        "https://afrigo-backend-4pgm.onrender.com//api/projects/admin",
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       const data = await response.json();
 
@@ -925,7 +943,7 @@ if (editProjectForm) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/projects/${projectId}`,
+        `https://afrigo-backend-4pgm.onrender.com//api/projects/${projectId}`,
         {
           method: "PATCH",
           headers: {
@@ -958,7 +976,8 @@ if (editProjectForm) {
 const reviewList = document.getElementById("review-list");
 
 if (reviewList) {
-  const REVIEW_API = "http://localhost:5000/api/admin/reviews";
+  const REVIEW_API =
+    "https://afrigo-backend-4pgm.onrender.com//api/admin/reviews";
 
   const reviewTabs = document.querySelectorAll(".review-tab");
 
@@ -1253,7 +1272,8 @@ const notificationDropdown = document.getElementById("notification-dropdown");
 const notificationList = document.getElementById("notification-list");
 const markAllReadBtn = document.getElementById("mark-all-read");
 
-const NOTIFICATION_API = "http://localhost:5000/api/admin/notifications";
+const NOTIFICATION_API =
+  "https://afrigo-backend-4pgm.onrender.com//api/admin/notifications";
 
 // Only run on pages containing the notification interface
 if (
