@@ -1,4 +1,4 @@
-const API_URL = "https://afrigo-backend-4pgm.onrender.com//api/projects";
+const API_URL = "https://afrigo-backend-4pgm.onrender.com/api/projects";
 
 // GET HTML ELEMENTS
 const featuredProjectsContainer = document.getElementById("featured-projects");
@@ -132,7 +132,7 @@ const reviewsContainer = document.getElementById("approved-reviews");
 async function loadApprovedReviews() {
   try {
     const response = await fetch(
-      "https://afrigo-backend-4pgm.onrender.com//api/reviews",
+      "https://afrigo-backend-4pgm.onrender.com/api/reviews",
     );
 
     const result = await response.json();
@@ -235,7 +235,7 @@ if (reviewForm) {
 
     try {
       const response = await fetch(
-        "https://afrigo-backend-4pgm.onrender.com//api/reviews",
+        "https://afrigo-backend-4pgm.onrender.com/api/reviews",
         {
           method: "POST",
           headers: {
