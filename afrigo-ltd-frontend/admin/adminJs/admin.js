@@ -19,7 +19,7 @@ if (loginForm) {
 
     try {
       const response = await fetch(
-        "https://afrigo-backend-4pgm.onrender.com//api/admin/login",
+        "https://afrigo-backend-4pgm.onrender.com/api/admin/login",
         {
           method: "POST",
           headers: {
