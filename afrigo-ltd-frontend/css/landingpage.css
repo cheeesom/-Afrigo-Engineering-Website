@@ -966,7 +966,41 @@ FOOTER SECTION
 }
 
 
-/* CTA SECTION */
+.cta-section {
+margin: 0 6%;
+padding: 25px 15px;
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+}
+
+.cta h2 {
+font-size: 18px;
+}
+
+.cta-right {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+font-size: 11px;
+color: #ffffff;
+margin-left: 0;
+flex-shrink: 0;
+}
+
+.cta-right button {
+width: auto;
+max-width: 100%;
+white-space: nowrap;
+}
+
+
+
+
+/* CTA SECTION
 
 .cta-section {
 margin: 0 6%;
@@ -998,7 +1032,7 @@ width: 100%;
 width: 100%;
 max-width: 100%;
 box-sizing: border-box;
-}
+} */
 
 
 /* CTA SECTION */
