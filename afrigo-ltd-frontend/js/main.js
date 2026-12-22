@@ -130,6 +130,8 @@ loadFeaturedProjects();
 const reviewsContainer = document.getElementById("approved-reviews");
 
 async function loadApprovedReviews() {
+  if (!reviewsContainer) return;
+
   try {
     const response = await fetch(
       "https://afrigo-backend-4pgm.onrender.com/api/reviews",
@@ -137,54 +139,60 @@ async function loadApprovedReviews() {
 
     const result = await response.json();
 
-    if (!response.ok) {
+    if (!response.ok || !result.success) {
       throw new Error(result.message || "Unable to load reviews.");
     }
 
     const reviews = result.data || [];
 
-    // CHECK IF THERE ARE APPROVED REVIEWS
+    // NO APPROVED REVIEWS
     if (reviews.length === 0) {
       reviewsContainer.innerHTML = `
-<h4>No approved reviews yet</h4>
-<p>
-Approved client reviews will be displayed here.
-If you have worked with Afrigo, you can be the first to leave one.
-</p>
-`;
+    <h4>No approved reviews yet</h4>
+    <p>
+      Approved client reviews will be displayed here.
+      If you have worked with Afrigo, you can be the first to leave one.
+    </p>
+  `;
       return;
     }
 
     // DISPLAY APPROVED REVIEWS
-    reviewsContainer.classList.add("has-reviews");
     reviewsContainer.innerHTML = "";
 
     reviews.forEach((review) => {
       const reviewCard = document.createElement("div");
       reviewCard.classList.add("review-card");
 
-      // CREATE STAR RATING
-      const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+      // STAR RATING
+      const stars = document.createElement("div");
+      stars.classList.add("review-stars");
+      stars.textContent =
+        "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
 
-      reviewCard.innerHTML = `
-<div class="review-stars">${stars}</div>
+      // REVIEW TEXT
+      const reviewText = document.createElement("p");
+      reviewText.classList.add("review-text");
+      reviewText.textContent = review.review;
 
-<p class="review-text"></p>
+      // CLIENT NAME
+      const reviewName = document.createElement("h4");
+      reviewName.classList.add("review-name");
+      reviewName.textContent = review.fullName;
 
-<h4 class="review-name"></h4>
-
-<p class="review-details"></p>
-`;
-
-      // INSERT TEXT SAFELY
-      reviewCard.querySelector(".review-text").textContent = review.review;
-
-      reviewCard.querySelector(".review-name").textContent = review.fullName;
+      // CLIENT DETAILS
+      const reviewDetails = document.createElement("p");
+      reviewDetails.classList.add("review-details");
 
       const details = [review.organisation, review.serviceUsed].filter(Boolean);
 
-      reviewCard.querySelector(".review-details").textContent =
-        details.join(" | ");
+      reviewDetails.textContent = details.join(" | ");
+
+      // BUILD REVIEW CARD
+      reviewCard.appendChild(stars);
+      reviewCard.appendChild(reviewText);
+      reviewCard.appendChild(reviewName);
+      reviewCard.appendChild(reviewDetails);
 
       reviewsContainer.appendChild(reviewCard);
     });
@@ -192,15 +200,90 @@ If you have worked with Afrigo, you can be the first to leave one.
     console.error("Client reviews error:", error);
 
     reviewsContainer.innerHTML = `
-<p>Unable to load client reviews. Please try again later.</p>
+  <p>Unable to load client reviews. Please try again later.</p>
 `;
   }
 }
 
-// LOAD REVIEWS WHEN HOMEPAGE OPENS
+// LOAD APPROVED REVIEWS WHEN HOMEPAGE OPENS
 if (reviewsContainer) {
   loadApprovedReviews();
 }
+
+// const reviewsContainer = document.getElementById("approved-reviews");
+
+// async function loadApprovedReviews() {
+//   try {
+//     const response = await fetch(
+//       "https://afrigo-backend-4pgm.onrender.com/api/reviews",
+//     );
+
+//     const result = await response.json();
+
+//     if (!response.ok) {
+//       throw new Error(result.message || "Unable to load reviews.");
+//     }
+
+//     const reviews = result.data || [];
+
+//     // CHECK IF THERE ARE APPROVED REVIEWS
+//     if (reviews.length === 0) {
+//       reviewsContainer.innerHTML = `
+// <h4>No approved reviews yet</h4>
+// <p>
+// Approved client reviews will be displayed here.
+// If you have worked with Afrigo, you can be the first to leave one.
+// </p>
+// `;
+//       return;
+//     }
+
+//     // DISPLAY APPROVED REVIEWS
+//     reviewsContainer.classList.add("has-reviews");
+//     reviewsContainer.innerHTML = "";
+
+//     reviews.forEach((review) => {
+//       const reviewCard = document.createElement("div");
+//       reviewCard.classList.add("review-card");
+
+//       // CREATE STAR RATING
+//       const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+
+//       reviewCard.innerHTML = `
+// <div class="review-stars">${stars}</div>
+
+// <p class="review-text"></p>
+
+// <h4 class="review-name"></h4>
+
+// <p class="review-details"></p>
+// `;
+
+//       // INSERT TEXT SAFELY
+//       reviewCard.querySelector(".review-text").textContent = review.review;
+
+//       reviewCard.querySelector(".review-name").textContent = review.fullName;
+
+//       const details = [review.organisation, review.serviceUsed].filter(Boolean);
+
+//       reviewCard.querySelector(".review-details").textContent =
+//         details.join(" | ");
+
+//       reviewsContainer.appendChild(reviewCard);
+//     });
+//   } catch (error) {
+//     console.error("Client reviews error:", error);
+
+//     reviewsContainer.innerHTML = `
+// <p>Unable to load client reviews. Please try again later.</p>
+// `;
+//   }
+// }
+
+// // LOAD REVIEWS WHEN HOMEPAGE OPENS
+// if (reviewsContainer) {
+//   loadApprovedReviews();
+// }
 
 // ===================================
 // CLIENT REVIEW SUBMISSION
