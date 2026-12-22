@@ -128,7 +128,7 @@ const loadAdminProfile = async () => {
 
   try {
     const response = await fetch(
-      "https://afrigo-backend-4pgm.onrender.com//api/admin/profile",
+      "https://afrigo-backend-4pgm.onrender.com/api/admin/profile",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -211,7 +211,7 @@ if (adminProfileInput) {
 
     try {
       const response = await fetch(
-        "https://afrigo-backend-4pgm.onrender.com//api/admin/profile",
+        "https://afrigo-backend-4pgm.onrender.com/api/admin/profile",
         {
           method: "PATCH",
           headers: {
@@ -271,7 +271,7 @@ async function loadDashboardStats() {
   try {
     // Fetch projects
     const projectResponse = await fetch(
-      "https://afrigo-backend-4pgm.onrender.com//api/projects/admin",
+      "https://afrigo-backend-4pgm.onrender.com/api/projects/admin",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -283,7 +283,7 @@ async function loadDashboardStats() {
 
     // Fetch all reviews
     const reviewResponse = await fetch(
-      "https://afrigo-backend-4pgm.onrender.com//api/admin/reviews",
+      "https://afrigo-backend-4pgm.onrender.com/api/admin/reviews",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -295,7 +295,7 @@ async function loadDashboardStats() {
 
     // Fetch pending reviews
     const pendingResponse = await fetch(
-      "https://afrigo-backend-4pgm.onrender.com//api/admin/reviews/pending",
+      "https://afrigo-backend-4pgm.onrender.com/api/admin/reviews/pending",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -395,7 +395,7 @@ if (addProjectForm) {
 
     try {
       const response = await fetch(
-        "https://afrigo-backend-4pgm.onrender.com//api/projects",
+        "https://afrigo-backend-4pgm.onrender.com/api/projects",
         {
           method: "POST",
           headers: {
@@ -568,7 +568,7 @@ const loadProjects = async () => {
 
   try {
     const response = await fetch(
-      "https://afrigo-backend-4pgm.onrender.com//api/projects/admin",
+      "https://afrigo-backend-4pgm.onrender.com/api/projects/admin",
       {
         method: "GET",
         headers: {
@@ -673,7 +673,7 @@ const loadProjects = async () => {
           publishBtn.disabled = true;
 
           const response = await fetch(
-            `https://afrigo-backend-4pgm.onrender.com//api/projects/${project._id}/${action}`,
+            `https://afrigo-backend-4pgm.onrender.com/api/projects/${project._id}/${action}`,
             {
               method: "PATCH",
               headers: {
@@ -723,7 +723,7 @@ const loadProjects = async () => {
           deleteBtn.disabled = true;
 
           const response = await fetch(
-            `https://afrigo-backend-4pgm.onrender.com//api/projects/${project._id}`,
+            `https://afrigo-backend-4pgm.onrender.com/api/projects/${project._id}`,
             {
               method: "DELETE",
               headers: {
@@ -848,7 +848,7 @@ if (editProjectForm) {
 
     try {
       const response = await fetch(
-        "https://afrigo-backend-4pgm.onrender.com//api/projects/admin",
+        "https://afrigo-backend-4pgm.onrender.com/api/projects/admin",
         {
           method: "GET",
           headers: {
@@ -943,7 +943,7 @@ if (editProjectForm) {
 
     try {
       const response = await fetch(
-        `https://afrigo-backend-4pgm.onrender.com//api/projects/${projectId}`,
+        `https://afrigo-backend-4pgm.onrender.com/api/projects/${projectId}`,
         {
           method: "PATCH",
           headers: {
@@ -977,7 +977,7 @@ const reviewList = document.getElementById("review-list");
 
 if (reviewList) {
   const REVIEW_API =
-    "https://afrigo-backend-4pgm.onrender.com//api/admin/reviews";
+    "https://afrigo-backend-4pgm.onrender.com/api/admin/reviews";
 
   const reviewTabs = document.querySelectorAll(".review-tab");
 
@@ -1273,7 +1273,7 @@ const notificationList = document.getElementById("notification-list");
 const markAllReadBtn = document.getElementById("mark-all-read");
 
 const NOTIFICATION_API =
-  "https://afrigo-backend-4pgm.onrender.com//api/admin/notifications";
+  "https://afrigo-backend-4pgm.onrender.com/api/admin/notifications";
 
 // Only run on pages containing the notification interface
 if (
